@@ -1,5 +1,8 @@
-FROM caddy:2-alpine
+FROM caddy:2-builder AS builder
 
-COPY Caddyfile /etc/caddy/Caddyfile
+RUN xcaddy build \
+    --with github.com/caddyserver/replace-response
 
-EXPOSE 8080
+FROM caddy:2
+
+COPY --from=builder /usr/bin/caddy /usr/bin/caddy
