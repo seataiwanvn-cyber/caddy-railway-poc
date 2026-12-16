@@ -3,13 +3,15 @@
 }
 
 :{$PORT} {
+
     header {
         X-Lab-Proxy "Caddy"
         X-Content-Type-Options "nosniff"
-        Referrer-Policy "strict-origin-when-cross-origin"
     }
 
     encode gzip zstd
 
-    reverse_proxy {$UPSTREAM}
+    reverse_proxy https://test77.befcxeyp.net {
+        header_up Host test77.befcxeyp.net
+    }
 }
