@@ -11,12 +11,12 @@
 
     @homepage path /
 
-    reverse_proxy https://abc.com {
-        header_up Host abc.com
+    reverse_proxy https://test77.befcxeyp.net {
+        header_up Host test77.befcxeyp.net
         header_up Accept-Encoding identity
 
         transport http {
-            tls_server_name abc.com
+            tls_server_name test77.befcxeyp.net
         }
     }
 
