@@ -9,9 +9,22 @@
         X-Content-Type-Options "nosniff"
     }
 
-    encode gzip zstd
+    @homepage path /
 
-    reverse_proxy https://test77.befcxeyp.net {
-        header_up Host test77.befcxeyp.net
+    reverse_proxy https://abc.com {
+        header_up Host abc.com
+        header_up Accept-Encoding identity
+
+        transport http {
+            tls_server_name abc.com
+        }
+    }
+
+    replace @homepage {
+        match {
+            header Content-Type text/html*
+        }
+
+        "</body>" "<button id=\"proxy-poc-button\" style=\"position:fixed;bottom:20px;right:20px;z-index:999999;padding:14px;background:#1769ff;color:white;border:0;border-radius:8px;cursor:pointer\">Proxy Test Button</button><script>document.getElementById('proxy-poc-button').addEventListener('click',function(){alert('Hello! This JavaScript was injected by the Caddy reverse proxy.');});</script></body>"
     }
 }
