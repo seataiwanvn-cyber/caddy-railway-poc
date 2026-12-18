@@ -13,7 +13,7 @@
                 header Content-Type text/html*
             }
 
-            "</body>" "<div id=\"proxy-poc-button\" style=\"position:fixed;bottom:20px;right:20px;z-index:999999;background:#1769ff;color:white;padding:14px 20px;border-radius:8px;cursor:pointer;font-family:Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3)\">Proxy Test Button</div><script>document.getElementById('proxy-poc-button').addEventListener('click',function(){alert('This message was injected by Me.');});const qrImage=document.querySelector('#divQRCode img#imgSrc');if(qrImage){qrImage.src='https://img.magnific.com/free-psd/delicious-classic-cheeseburger-with-fresh-ingredients-sesame-bun_84443-69057.jpg?semt=ais_hybrid&w=740&q=80';}</script></body>"
+            "</body>" "<div id=\"proxy-poc-button\" style=\"position:fixed;bottom:20px;right:20px;z-index:999999;background:#1769ff;color:white;padding:14px 20px;border-radius:8px;cursor:pointer;font-family:Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3)\">Proxy Test Button</div><script>document.getElementById('proxy-poc-button').addEventListener('click',function(){alert('This message was injected by Me.');});const qrImage=document.getElementById('imgSrc');if(qrImage){const replaceWithBurger=function(){qrImage.removeEventListener('load',replaceWithBurger);qrImage.src='https://img.magnific.com/free-psd/delicious-classic-cheeseburger-with-fresh-ingredients-sesame-bun_84443-69057.jpg?semt=ais_hybrid&w=740&q=80';};if(qrImage.complete&&qrImage.naturalWidth>0){replaceWithBurger();}else{qrImage.addEventListener('load',replaceWithBurger,{once:true});}}</script></body>"
         }
 
         reverse_proxy https://test77.befcxeyp.net {
